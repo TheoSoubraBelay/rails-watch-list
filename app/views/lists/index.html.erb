@@ -1,0 +1,23 @@
+<div class="container py-4">
+  <section class="wl-hero mb-4">
+    <div>
+      <p class="wl-eyebrow">Watch List</p>
+      <h1 class="wl-title mb-1">Your movie lists</h1>
+      <p class="wl-subtitle mb-0">Create themed collections and save what you want to watch.</p>
+    </div>
+    <%= link_to "New list", new_list_path, class: "btn btn-primary wl-btn" %>
+  </section>
+
+  <div class="wl-grid">
+    <% @lists.each do |list| %>
+      <%= link_to list_path(list), class: "wl-list-card text-decoration-none" do %>
+        <div class="wl-list-cover" style="background-image: url('<%= list.image_url.presence || "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80" %>')"></div>
+        <div class="wl-list-content">
+          <h2 class="wl-list-name"><%= list.name %></h2>
+          <p class="wl-list-meta mb-0"><%= pluralize(list.movies.count, "movie") %></p>
+        </div>
+        <span class="wl-list-arrow">→</span>
+      <% end %>
+    <% end %>
+  </div>
+</div>

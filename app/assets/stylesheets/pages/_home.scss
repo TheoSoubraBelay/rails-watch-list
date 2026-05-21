@@ -1,0 +1,163 @@
+body {
+  background:
+    radial-gradient(circle at 10% 20%, rgba(250, 229, 200, 0.45), transparent 40%),
+    radial-gradient(circle at 90% 10%, rgba(188, 214, 255, 0.35), transparent 35%),
+    #f7f7f8;
+  color: #1f2937;
+}
+
+.wl-hero {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #ececec;
+  border-radius: 20px;
+  box-shadow: 0 14px 30px rgba(18, 24, 40, 0.08);
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  padding: 22px;
+}
+
+.wl-eyebrow {
+  color: #dc3545;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.wl-title {
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.wl-subtitle {
+  color: #6b7280;
+}
+
+.wl-btn {
+  border-radius: 12px;
+  font-weight: 700;
+  padding-inline: 18px;
+}
+
+.wl-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.wl-list-card {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #ececec;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(18, 24, 40, 0.06);
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wl-list-cover {
+  background-color: #ddd;
+  background-position: center;
+  background-size: cover;
+  border-radius: 12px;
+  height: 120px;
+  width: 100%;
+}
+
+.wl-list-content {
+  width: 100%;
+}
+
+.wl-list-card:hover {
+  box-shadow: 0 14px 28px rgba(18, 24, 40, 0.12);
+  transform: translateY(-2px);
+}
+
+.wl-list-name {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.wl-list-meta {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.wl-list-arrow {
+  align-self: flex-end;
+  color: #dc3545;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.wl-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.wl-bookmark-card {
+  align-items: flex-start;
+  background: #ffffff;
+  border: 1px solid #ececec;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+.wl-movie-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.wl-comment {
+  color: #4b5563;
+}
+
+.wl-rating {
+  color: #6b7280;
+}
+
+.wl-form-card {
+  background: #ffffff;
+  border: 1px solid #ececec;
+  border-radius: 18px;
+  box-shadow: 0 12px 26px rgba(18, 24, 40, 0.08);
+  margin: 0 auto;
+  max-width: 640px;
+  padding: 22px;
+}
+
+.wl-form-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.wl-review-item {
+  align-items: flex-start;
+  border: 1px solid #ececec;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding: 12px;
+}
+
+@media (max-width: 768px) {
+  .wl-hero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

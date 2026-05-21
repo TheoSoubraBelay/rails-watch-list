@@ -1,0 +1,59 @@
+<div class="container py-4">
+  <section class="wl-hero mb-4">
+    <div>
+      <p class="wl-eyebrow">List details</p>
+      <h1 class="wl-title mb-1"><%= @list.name %></h1>
+      <p class="wl-subtitle mb-0"><%= pluralize(@list.bookmarks.count, "bookmark") %></p>
+    </div>
+  </section>
+
+  <section class="wl-form-card mb-4">
+    <h2 class="wl-form-title h4">Add a movie</h2>
+    <%= simple_form_for([@list, @bookmark]) do |f| %>
+      <%= f.association :movie, collection: Movie.order(:title), prompt: "Choose a movie" %>
+      <%= f.input :comment, placeholder: "Why this movie belongs in this list" %>
+      <%= f.submit "Create bookmark", class: "btn btn-primary wl-btn" %>
+    <% end %>
+  </section>
+
+  <div class="wl-stack mb-4">
+    <% @list.bookmarks.includes(:movie).each do |bookmark| %>
+      <article class="wl-bookmark-card">
+        <div>
+          <h2 class="wl-movie-title"><%= bookmark.movie.title %></h2>
+          <p class="wl-comment mb-1"><%= bookmark.comment %></p>
+          <small class="wl-rating">⭐ <%= bookmark.movie.rating %> / 10</small>
+        </div>
+        <%= link_to "Delete", bookmark_path(bookmark),
+            data: { turbo_method: :delete, turbo_confirm: "Delete this bookmark?" },
+            class: "btn btn-outline-danger btn-sm" %>
+      </article>
+    <% end %>
+  </div>
+
+  <section class="wl-form-card mb-3">
+    <h2 class="wl-form-title h4">Reviews</h2>
+
+    <%= simple_form_for([@list, @review]) do |f| %>
+      <%= f.input :content, placeholder: "Share your thoughts" %>
+      <%= f.input :rating, as: :integer, input_html: { min: 0, max: 10 } %>
+      <%= f.submit "Add review", class: "btn btn-primary wl-btn" %>
+    <% end %>
+
+    <hr>
+
+    <% @list.reviews.order(created_at: :desc).each do |review| %>
+      <article class="wl-review-item">
+        <div>
+          <strong><%= review.rating %>/10</strong>
+          <p class="mb-1"><%= review.content %></p>
+        </div>
+        <%= link_to "Delete", list_review_path(@list, review),
+            data: { turbo_method: :delete, turbo_confirm: "Delete this review?" },
+            class: "btn btn-outline-danger btn-sm" %>
+      </article>
+    <% end %>
+  </section>
+
+  <%= link_to "Back to lists", lists_path, class: "btn btn-link ps-0 mt-3" %>
+</div>

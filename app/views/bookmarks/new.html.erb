@@ -1,0 +1,14 @@
+<div class="container py-4">
+  <section class="wl-form-card">
+    <h1 class="wl-form-title">Add a movie to <%= @list.name %></h1>
+
+    <%= simple_form_for([@list, @bookmark]) do |f| %>
+      <%= f.association :movie, collection: Movie.order(:title), prompt: "Choose a movie" %>
+      <%= f.input :comment, placeholder: "Why this movie belongs in this list" %>
+      <div class="d-flex gap-2">
+        <%= f.submit "Create bookmark", class: "btn btn-primary wl-btn" %>
+        <%= link_to "Back", list_path(@list), class: "btn btn-outline-secondary" %>
+      </div>
+    <% end %>
+  </section>
+</div>
